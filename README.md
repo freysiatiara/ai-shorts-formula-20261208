@@ -1,4 +1,6 @@
-# Best AI Shorts Formula — Lock Hook, Caption & Retention
+# ai-shorts-formula-20261208
+
+Best AI Shorts Formula — Lock Hook, Caption & Retention
 
 Entry for the make.fun bounty: https://make.fun/bounty/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703
 
