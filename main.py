@@ -33,13 +33,25 @@ def resolve_output_path():
 
 
 def main():
+    text = FORMULA
+    stripped = text.strip()
+    if not stripped:
+        raise ValueError("entry text must be non-empty")
+    if not 1 <= len(text) <= 280:
+        raise ValueError(
+            "entry text must be 1-280 characters, got %d" % len(text)
+        )
     path = resolve_output_path()
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(FORMULA)
+        handle.write(text)
     os.chmod(path, 0o644)
+    with open(path, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != text:
+        raise ValueError("read-back check failed: written bytes differ from entry text")
 
 
 if __name__ == "__main__":
